@@ -1,15 +1,35 @@
-function agregar(){
-    let nombre = document.getElementById("id_nombre").value;
-    let apellido = document.getElementById("id_apellido").value;
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('form_agregar');
+    const tbody = document.getElementById('tbody_datos');
+    const inputNombre = document.getElementById('id_nombre');
+    const inputApellido = document.getElementById('id_apellido');
 
-    document.getElementById("td_nombre").innerText = nombre;
-    document.getElementById("td_apellido").innerText = apellido;    
-}
+    if (!form || !tbody || !inputNombre || !inputApellido) return;
 
-function agregarfilas(){
-    let tabla = document.getElementById("tabla_datos");
-    let fila = tabla.insertRow(-1);
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
 
-    let celda1 = fila.insertCell(0);
-    let celda2 = fila.insertCell(1);
-}
+        const nombre = inputNombre.value.trim();
+        const apellido = inputApellido.value.trim();
+
+        if (!nombre || !apellido) {
+            return;
+        }
+
+        const fila = document.createElement('tr');
+        const celda1 = document.createElement('td');
+        const celda2 = document.createElement('td');
+
+        celda1.textContent = nombre;
+        celda2.textContent = apellido;
+
+        fila.appendChild(celda1);
+        fila.appendChild(celda2);
+
+        tbody.appendChild(fila);
+
+        inputNombre.value = '';
+        inputApellido.value = '';
+        inputNombre.focus();
+    });
+});

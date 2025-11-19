@@ -15,34 +15,26 @@
         <nav></nav>
         <section>
             <div class="formulario">
-                <form action="">
-                    <p>
-                        <label>Nombre</label>
-                        <br>
-                        <input type="text" id="id_nombre" name="nombre">
-                    </p>
-                    <p>
-                        <label>Apellido</label>
-                        <br>
-                        <input type="text" id="id_apellido" name="apellido">
-                    </p>
-                    <div class="ejecutar"><button id="id_apellido">Agregar</button></div>
+                <form id="form_agregar" action="#">
+                    <label for="id_nombre">Nombre</label>
+                    <input type="text" id="id_nombre" name="nombre" required>
+
+                    <label for="id_apellido">Apellido</label>
+                    <input type="text" id="id_apellido" name="apellido" required>
+
+                    <div class="ejecutar"><button type="submit" id="btn_agregar">Agregar</button></div>
                 </form>
             </div>
             <div class="tabla">
-                <table border="1" id="tabla_datos">
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Apellido</th>
-                    </tr>
-                    <tr>
-                        <td id="td_nombre"><input type="text" placeholder="Ej. Nombre"></td>
-                        <td id="td_apellido"><input type="text" placeholder="Ej. Apellido"></td>
-                    </tr>
-                    <tr>
-                        <td id="td_nombre2"><input type="text" placeholder="Ej. Nombre"></td>
-                        <td id="td_apellido2"><input type="text" placeholder="Ej. Apellido"></td>
-                    </tr>
+                <table id="tabla_datos" border="1">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody_datos">
+                    </tbody>
                 </table>
             </div>
         </section>
