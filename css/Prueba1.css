@@ -1,0 +1,107 @@
+:root{
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --muted: rgb(169, 171, 169);
+    --primary: #1e90ff;
+    --primary-dark: #1565c0;
+    --text: #222222;
+    --radius: 8px;
+    --max-w: 1100px;
+}
+
+body{
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container{
+    max-width: var(--max-w);
+    margin: 20px auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header{
+    background: linear-gradient(90deg,#ffffff,#f8fafc);
+    width: 100%;
+    text-align: center;
+    padding: 18px 12px;
+    border-radius: var(--radius);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    margin-bottom: 12px;
+}
+
+header h1{font-size:1.6rem; margin:0}
+
+section{
+    background: var(--muted);
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.formulario{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.formulario label{display:flex; flex-direction:column; font-size:0.9rem}
+
+.formulario input, .formulario select, .formulario textarea{
+    padding: 8px 10px;
+    border: 1px solid #cfcfcf;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.tabla{
+    background: var(--card);
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.tabla table{border-collapse: collapse; width:100%; max-width:900px}
+.tabla th, .tabla td{padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left}
+.tabla th{background: #f7f7f7; font-weight:600}
+
+button{
+    margin-top: 8px;
+    height: 36px;
+    padding: 0 14px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color .15s ease, transform .06s ease;
+}
+
+button:hover{background-color: var(--primary-dark); transform: translateY(-1px)}
+button:active{transform: translateY(0)}
+
+@media (max-width: 640px){
+    .formulario{flex-direction: column; align-items: stretch}
+    section{padding: 14px}
+    button{width: 100%}
+    .container{padding: 0 12px}
+    .tabla th, .tabla td{padding:8px}
+}
+
+
